@@ -33,14 +33,14 @@ const LoginPage = () => {
         const session = await getSession();
         if (session?.user) {
           // Redirect based on role
-          if ((session.user as any).role === 'admin') {
+          if ('role' in session.user && session.user.role === 'admin') {
             router.push('/admin');
           } else {
             router.push('/');
           }
         }
       }
-    } catch (error) {
+    } catch {
       setError('An error occurred. Please try again.');
     } finally {
       setLoading(false);

@@ -48,11 +48,11 @@ export default function ContactPage() {
             <span className="text-sm font-medium text-primary tracking-wider uppercase">Get In Touch</span>
             <h1 className="text-5xl md:text-7xl font-display font-light text-white mt-4 mb-8 leading-tight">
               Contact Us
-              <span className="block text-white/90">We're Here to Help</span>
+              <span className="block text-white/90">We&apos;re Here to Help</span>
             </h1>
             <p className="text-xl text-white/80 leading-relaxed max-w-3xl mx-auto">
               Have questions about our handcrafted collection? Want to collaborate with us? 
-              We'd love to hear from you and discuss how we can serve your luxury needs.
+              We&apos;d love to hear from you and discuss how we can serve your luxury needs.
             </p>
           </div>
         </div>
@@ -67,7 +67,7 @@ export default function ContactPage() {
             <div>
               <span className="text-sm font-medium text-primary tracking-wider uppercase">Contact Information</span>
               <h2 className="text-4xl font-display font-light text-white mt-4 mb-12">
-                Let's Connect
+                Let&apos;s Connect
               </h2>
               
               <div className="space-y-8">
@@ -135,7 +135,7 @@ export default function ContactPage() {
               <div className="mt-12 p-6 bg-gradient-to-br from-primary/10 to-primary/5 rounded-xl border border-primary/20">
                 <h3 className="text-lg font-medium text-white mb-3">For Artisans</h3>
                 <p className="text-white/80 leading-relaxed">
-                  Are you a master artisan interested in partnering with us? We're always looking to 
+                  Are you a master artisan interested in partnering with us? We&apos;re always looking to 
                   collaborate with skilled craftspeople who share our commitment to excellence and 
                   cultural preservation.
                 </p>
@@ -157,7 +157,7 @@ export default function ContactPage() {
                   <CheckCircle className="w-16 h-16 text-primary mx-auto mb-4" />
                   <h3 className="text-xl font-medium text-white mb-2">Message Sent!</h3>
                   <p className="text-white/80">
-                    Thank you for reaching out. We'll get back to you within 24 hours.
+                    Thank you for reaching out. We&apos;ll get back to you within 24 hours.
                   </p>
                 </div>
               ) : (
@@ -280,7 +280,7 @@ export default function ContactPage() {
             <div className="bg-background-700 rounded-xl p-8 shadow-sm border border-primary/20">
               <h3 className="text-lg font-medium text-white mb-3">How do I place a custom order?</h3>
               <p className="text-white/80 leading-relaxed">
-                Custom orders are our specialty. Contact us with your requirements, and we'll connect you 
+                Custom orders are our specialty. Contact us with your requirements, and we&apos;ll connect you 
                 directly with our master artisans to create a one-of-a-kind piece tailored to your vision.
               </p>
             </div>

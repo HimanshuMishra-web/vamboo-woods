@@ -76,7 +76,7 @@ const CategoriesPage = () => {
         <div className="mt-16 text-center">
           <div className="bg-background-700 rounded-2xl shadow-sm border border-primary/20 p-12">
             <h2 className="text-3xl font-display font-light text-white mb-4">
-              Can't Find What You're Looking For?
+              Can&apos;t Find What You&apos;re Looking For?
             </h2>
             <p className="text-white/80 mb-8 max-w-2xl mx-auto">
               Browse our complete collection of handcrafted products or contact us for custom orders

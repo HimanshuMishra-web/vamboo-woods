@@ -34,10 +34,11 @@ export async function POST(request: NextRequest) {
           { status: 400 }
         );
     }
-  } catch (error: any) {
+  } catch (error) {
     console.error('Migration API error:', error);
+    const errorMessage = error instanceof Error ? error.message : 'Migration failed';
     return NextResponse.json(
-      { success: false, error: error.message || 'Migration failed' },
+      { success: false, error: errorMessage },
       { status: 500 }
     );
   }
@@ -48,8 +49,8 @@ export async function GET() {
     // List migrations status
     const output: string[] = [];
     const originalLog = console.log;
-    console.log = (...args: any[]) => {
-      output.push(args.join(' '));
+    console.log = (...args: unknown[]) => {
+      output.push(args.map(String).join(' '));
     };
     
     await list();
@@ -60,10 +61,11 @@ export async function GET() {
       success: true, 
       output: output.join('\n') 
     });
-  } catch (error: any) {
+  } catch (error) {
     console.error('Migration list error:', error);
+    const errorMessage = error instanceof Error ? error.message : 'Failed to list migrations';
     return NextResponse.json(
-      { success: false, error: error.message || 'Failed to list migrations' },
+      { success: false, error: errorMessage },
       { status: 500 }
     );
   }

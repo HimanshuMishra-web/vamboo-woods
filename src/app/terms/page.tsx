@@ -145,7 +145,7 @@ export default function TermsPage() {
                 <p>
                   <strong className="text-white">International Shipping:</strong> International orders 
                   may be subject to customs duties, taxes, and fees imposed by the destination country. 
-                  These charges are the customer's responsibility.
+                  These charges are the customer&apos;s responsibility.
                 </p>
               </div>
             </div>
@@ -167,7 +167,7 @@ export default function TermsPage() {
                 <p>
                   <strong className="text-white">Return Process:</strong> To initiate a return, please 
                   contact our customer service team. Returns must be authorized before sending items back. 
-                  Return shipping costs are the customer's responsibility unless the item is defective or 
+                  Return shipping costs are the customer&apos;s responsibility unless the item is defective or 
                   incorrect.
                 </p>
                 <p>

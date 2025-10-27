@@ -22,7 +22,7 @@ export async function POST(request: NextRequest) {
       const buffer = Buffer.from(bytes);
 
       // Upload to Cloudinary
-      const uploadResult = await uploadImage(buffer, 'vamboo-woods/products') as any;
+      const uploadResult = await uploadImage(buffer, 'vamboo-woods/products') as { secure_url: string; public_id: string };
 
       // Save to database
       const media = new Media({

@@ -27,7 +27,7 @@ const EditProductPage = () => {
     featured: false,
   });
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
-  const [existingMedia, setExistingMedia] = useState<any[]>([]);
+  const [existingMedia, setExistingMedia] = useState<Array<{ _id: string; url: string; publicId: string }>>([]);
   const [uploading, setUploading] = useState(false);
 
   useEffect(() => {

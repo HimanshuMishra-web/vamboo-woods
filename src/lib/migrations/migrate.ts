@@ -20,7 +20,7 @@ export async function runMigrations(migrations: Migration[]) {
     
     // Get executed migrations
     const executedMigrations = await MigrationModel.find({}).lean();
-    const executedNames = new Set(executedMigrations.map((m: any) => m.name));
+    const executedNames = new Set(executedMigrations.map((m) => (m as unknown as { name: string }).name));
     
     // Run pending migrations
     for (const migration of migrations) {
@@ -70,7 +70,7 @@ export async function listMigrations(migrations: Migration[]) {
     await dbConnect();
     
     const executedMigrations = await MigrationModel.find({}).lean();
-    const executedNames = new Set(executedMigrations.map((m: any) => m.name));
+    const executedNames = new Set(executedMigrations.map((m) => (m as unknown as { name: string }).name));
     
     console.log('\nMigration Status:');
     console.log('==================');

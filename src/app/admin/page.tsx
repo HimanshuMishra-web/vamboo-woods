@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useSession, signOut } from 'next-auth/react';
 import Link from 'next/link';
-import { Package, MessageSquare, Plus, Eye, Edit, Trash2, LogOut, User, Image } from 'lucide-react';
+import { Package, MessageSquare, Plus, Eye, Edit, Trash2, LogOut, Image } from 'lucide-react';
 
 interface Product {
   _id: string;
@@ -37,13 +37,13 @@ const AdminPanel = () => {
   const [activeTab, setActiveTab] = useState<'products' | 'enquiries' | 'categories' | 'media'>('products');
   const [products, setProducts] = useState<Product[]>([]);
   const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
-  const [categories, setCategories] = useState<any[]>([]);
+  const [categories, setCategories] = useState<Array<{ _id: string; name: string; count: number }>>([]);
   const [media, setMedia] = useState<MediaItem[]>([]);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (status === 'loading') return;
-    if (!session || (session.user as any)?.role !== 'admin') {
+    if (!session || !session.user || !('role' in session.user) || session.user.role !== 'admin') {
       // This should be handled by middleware, but just in case
       window.location.href = '/login';
     }

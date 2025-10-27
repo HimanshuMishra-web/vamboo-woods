@@ -31,7 +31,7 @@ const ForgotPasswordPage = () => {
       } else {
         setSuccess(true);
       }
-    } catch (error) {
+    } catch {
       setError('An error occurred. Please try again.');
     } finally {
       setLoading(false);
@@ -50,14 +50,14 @@ const ForgotPasswordPage = () => {
               Check your email
             </h2>
             <p className="mt-2 text-center text-sm text-white/70">
-              We've sent a password reset link to {email}
+              We&apos;ve sent a password reset link to {email}
             </p>
           </div>
 
           <div className="bg-background-700 py-8 px-4 shadow sm:rounded-lg sm:px-10 border border-primary/20">
             <div className="text-center">
               <p className="text-sm text-white/70 mb-4">
-                Didn't receive the email? Check your spam folder or{' '}
+                Didn&apos;t receive the email? Check your spam folder or{' '}
                 <button
                   onClick={() => setSuccess(false)}
                   className="font-medium text-primary hover:text-primary-400"
@@ -90,7 +90,7 @@ const ForgotPasswordPage = () => {
             Forgot your password?
           </h2>
           <p className="mt-2 text-center text-sm text-white/70">
-            Enter your email address and we'll send you a link to reset your password.
+            Enter your email address and we&apos;ll send you a link to reset your password.
           </p>
         </div>
 

@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ShoppingCart, Heart, Share2, Star, ArrowLeft } from 'lucide-react';
+import { ShoppingCart, Heart, Share2 } from 'lucide-react';
 import { useCart } from '@/contexts/CartContext';
 
 interface Product {
@@ -14,7 +14,7 @@ interface Product {
   price: number;
   originalPrice?: number;
   images: string[];
-  media?: any[];
+  media?: Array<{ url: string; publicId: string }>;
   categories: string[];
   inStock: boolean;
   stock?: number;

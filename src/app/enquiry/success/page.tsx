@@ -39,10 +39,10 @@ const EnquirySuccessPage = () => {
           <div className="mt-8 p-4 bg-amber-50 rounded-lg">
             <h3 className="font-semibold text-amber-900 mb-2">What happens next?</h3>
             <ul className="text-sm text-amber-700 space-y-1">
-              <li>• We'll review your enquiry within 24 hours</li>
-              <li>• We'll contact you with pricing and availability</li>
+              <li>• We&apos;ll review your enquiry within 24 hours</li>
+              <li>• We&apos;ll contact you with pricing and availability</li>
               <li>• You can confirm your order and arrange payment</li>
-              <li>• We'll carefully package and ship your items</li>
+              <li>• We&apos;ll carefully package and ship your items</li>
             </ul>
           </div>
         </div>

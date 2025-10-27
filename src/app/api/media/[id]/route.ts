@@ -3,11 +3,12 @@ import connectDB from '@/lib/mongodb';
 import Media from '@/models/Media';
 import { deleteImage } from '@/lib/cloudinary';
 
-export async function DELETE(request: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
     await connectDB();
 
-    const media = await Media.findById(params.id);
+    const { id } = await params;
+    const media = await Media.findById(id);
     if (!media) {
       return NextResponse.json({ error: 'Media not found' }, { status: 404 });
     }
@@ -16,7 +17,7 @@ export async function DELETE(request: NextRequest, { params }: { params: { id: s
     await deleteImage(media.publicId);
 
     // Delete from database
-    await Media.findByIdAndDelete(params.id);
+    await Media.findByIdAndDelete(id);
 
     return NextResponse.json({ message: 'Media deleted successfully' });
   } catch (error) {

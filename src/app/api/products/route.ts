@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
     const maxPrice = searchParams.get('maxPrice');
 
     // Build query
-    let query: any = {};
+    const query: Record<string, unknown> = {};
 
     if (featured === 'true') {
       query.featured = true;
@@ -38,13 +38,14 @@ export async function GET(request: NextRequest) {
     }
 
     if (minPrice || maxPrice) {
-      query.price = {};
-      if (minPrice) query.price.$gte = parseFloat(minPrice);
-      if (maxPrice) query.price.$lte = parseFloat(maxPrice);
+      const priceQuery: { $gte?: number; $lte?: number } = {};
+      if (minPrice) priceQuery.$gte = parseFloat(minPrice);
+      if (maxPrice) priceQuery.$lte = parseFloat(maxPrice);
+      query.price = priceQuery;
     }
 
     // Build sort object
-    const sortObj: any = {};
+    const sortObj: Record<string, 1 | -1> = {};
     if (sort === 'price') {
       sortObj.price = order === 'asc' ? 1 : -1;
     } else if (sort === 'name') {

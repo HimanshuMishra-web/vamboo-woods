@@ -50,15 +50,15 @@ export const authOptions: NextAuthOptions = {
   },
   callbacks: {
     async jwt({ token, user }) {
-      if (user) {
-        token.role = (user as any).role;
+      if (user && 'role' in user) {
+        token.role = user.role as string;
       }
       return token;
     },
     async session({ session, token }) {
       if (token && session.user) {
-        (session.user as any).id = token.sub!;
-        (session.user as any).role = token.role as string;
+        (session.user as { id?: string; role?: string }).id = token.sub!;
+        (session.user as { id?: string; role?: string }).role = token.role as string;
       }
       return session;
     },

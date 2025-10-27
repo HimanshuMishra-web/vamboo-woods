@@ -4,12 +4,13 @@ import Enquiry from '@/models/Enquiry';
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     await dbConnect();
 
-    const enquiry = await Enquiry.findById(params.id);
+    const { id } = await params;
+    const enquiry = await Enquiry.findById(id);
 
     if (!enquiry) {
       return NextResponse.json(
@@ -33,14 +34,15 @@ export async function GET(
 
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     await dbConnect();
 
+    const { id } = await params;
     const body = await request.json();
     const enquiry = await Enquiry.findByIdAndUpdate(
-      params.id,
+      id,
       body,
       { new: true, runValidators: true }
     );

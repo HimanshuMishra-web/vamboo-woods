@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { useSession, signOut } from 'next-auth/react';
 import { ShoppingCart, Menu, X, Search, User, LogOut, Settings, Palette } from 'lucide-react';
 import { useCart } from '@/contexts/CartContext';
-import { useTheme } from '@/contexts/ThemeContext';
+import { useTheme, type Theme } from '@/contexts/ThemeContext';
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -97,7 +97,7 @@ const Navigation = () => {
                       <button
                         key={themeOption.value}
                         onClick={() => {
-                          setTheme(themeOption.value as any);
+                          setTheme(themeOption.value as Theme);
                           setIsThemeOpen(false);
                         }}
                         className={`w-full text-left px-4 py-2 text-sm hover:bg-white/10 flex items-center space-x-3 ${
@@ -133,7 +133,7 @@ const Navigation = () => {
                   <User className="h-5 w-5 text-white/80" />
                   <span className="text-white font-medium">{session.user?.name}</span>
                 </div>
-                {(session.user as any)?.role === 'admin' && (
+                {session.user && 'role' in session.user && session.user.role === 'admin' && (
                   <Link
                     href="/admin"
                     className="text-white/80 hover:text-white transition-colors duration-300 p-2 hover:bg-white/10 rounded-full"
@@ -236,7 +236,7 @@ const Navigation = () => {
                       <User className="h-5 w-5 text-white/80" />
                       <span className="text-white font-medium">{session.user?.name}</span>
                     </div>
-                    {(session.user as any)?.role === 'admin' && (
+                    {session.user && 'role' in session.user && session.user.role === 'admin' && (
                       <Link
                         href="/admin"
                         className="text-white/80 hover:text-white transition-colors duration-300 font-medium py-2 text-sm tracking-wide uppercase flex items-center space-x-2"

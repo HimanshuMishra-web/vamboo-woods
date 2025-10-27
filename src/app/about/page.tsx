@@ -1,4 +1,5 @@
-import { Award, Users, Globe, Heart, Star, Quote } from 'lucide-react';
+import Link from 'next/link';
+import { Award, Users, Heart, Star } from 'lucide-react';
 
 export default function AboutPage() {
   return (
@@ -14,7 +15,7 @@ export default function AboutPage() {
               <span className="block text-white/90">Through Heritage</span>
             </h1>
             <p className="text-xl text-white/80 leading-relaxed max-w-3xl mx-auto">
-              For generations, we have been the custodians of India's most exquisite handcrafted traditions, 
+              For generations, we have been the custodians of India&apos;s most exquisite handcrafted traditions, 
               bringing together master artisans and discerning collectors in a celebration of timeless artistry.
             </p>
           </div>
@@ -140,8 +141,8 @@ export default function AboutPage() {
                 </div>
               </div>
               <blockquote className="text-white/80 leading-relaxed italic">
-                "My family has been creating pottery for seven generations. Each piece I create carries 
-                the wisdom of my ancestors and the hope for my children's future."
+                &quot;My family has been creating pottery for seven generations. Each piece I create carries 
+                the wisdom of my ancestors and the hope for my children&apos;s future.&quot;
               </blockquote>
               <div className="flex items-center mt-4">
                 <div className="flex text-primary">
@@ -165,8 +166,8 @@ export default function AboutPage() {
                 </div>
               </div>
               <blockquote className="text-white/80 leading-relaxed italic">
-                "Weaving is not just my profession, it's my meditation. Every thread I weave tells a story 
-                of patience, precision, and passion for the craft."
+                &quot;Weaving is not just my profession, it&apos;s my meditation. Every thread I weave tells a story 
+                of patience, precision, and passion for the craft.&quot;
               </blockquote>
               <div className="flex items-center mt-4">
                 <div className="flex text-primary">
@@ -187,7 +188,7 @@ export default function AboutPage() {
           <div className="text-center mb-16">
             <h2 className="text-4xl font-display font-light text-white mb-6">Our Impact</h2>
             <p className="text-xl text-white/80 max-w-3xl mx-auto leading-relaxed">
-              Through our commitment to authentic craftsmanship, we're making a meaningful difference 
+              Through our commitment to authentic craftsmanship, we&apos;re making a meaningful difference 
               in the lives of artisans and the preservation of cultural heritage.
             </p>
           </div>
@@ -224,18 +225,18 @@ export default function AboutPage() {
             Each purchase helps sustain these precious art forms for future generations.
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <a
+            <Link
               href="/products"
               className="bg-gradient-to-r from-primary to-primary-600 hover:from-primary-600 hover:to-primary-700 text-background px-12 py-4 rounded-lg font-medium transition-all duration-300 inline-flex items-center shadow-lg hover:shadow-xl btn-premium"
             >
               Explore Our Collection
-            </a>
-            <a
+            </Link>
+            <Link
               href="/contact"
               className="border-2 border-primary text-white hover:bg-primary/10 hover:border-primary-400 px-12 py-4 rounded-lg font-medium transition-all duration-300"
             >
               Partner With Us
-            </a>
+            </Link>
           </div>
         </div>
       </section>

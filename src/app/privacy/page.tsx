@@ -179,7 +179,7 @@ export default function PrivacyPage() {
                 <p>
                   We may update this Privacy Policy from time to time to reflect changes in our practices 
                   or for other operational, legal, or regulatory reasons. We will notify you of any material 
-                  changes by posting the new Privacy Policy on this page and updating the "Last updated" date.
+                  changes by posting the new Privacy Policy on this page and updating the &quot;Last updated&quot; date.
                 </p>
                 <p>
                   We encourage you to review this Privacy Policy periodically to stay informed about how 

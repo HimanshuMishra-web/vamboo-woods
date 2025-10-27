@@ -13,7 +13,7 @@ interface Product {
   price: number;
   originalPrice?: number;
   images: string[];
-  media?: any[];
+  media?: Array<{ url: string; publicId: string }>;
   categories: string[];
   inStock: boolean;
   stock?: number;
