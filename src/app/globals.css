@@ -1,26 +1,155 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #013020;
+  --foreground: #ffffff;
+  --primary: #e2bc73;
+  --primary-foreground: #013020;
+  --secondary: #1a4d3a;
+  --secondary-foreground: #ffffff;
+  --accent: #2d5f47;
+  --accent-foreground: #ffffff;
+}
+
+[data-theme="earth"] {
+  --background: #013020;
+  --foreground: #ffffff;
+  --primary: #e2bc73;
+  --primary-foreground: #013020;
+  --secondary: #1a4d3a;
+  --secondary-foreground: #ffffff;
+  --accent: #2d5f47;
+  --accent-foreground: #ffffff;
+}
+
+[data-theme="clay"] {
+  --background: #013020;
+  --foreground: #ffffff;
+  --primary: #e2bc73;
+  --primary-foreground: #013020;
+  --secondary: #1a4d3a;
+  --secondary-foreground: #ffffff;
+  --accent: #2d5f47;
+  --accent-foreground: #ffffff;
+}
+
+[data-theme="mehandi"] {
+  --background: #013020;
+  --foreground: #ffffff;
+  --primary: #e2bc73;
+  --primary-foreground: #013020;
+  --secondary: #1a4d3a;
+  --secondary-foreground: #ffffff;
+  --accent: #2d5f47;
+  --accent-foreground: #ffffff;
+}
+
+[data-theme="navy"] {
+  --background: #013020;
+  --foreground: #ffffff;
+  --primary: #e2bc73;
+  --primary-foreground: #013020;
+  --secondary: #1a4d3a;
+  --secondary-foreground: #ffffff;
+  --accent: #2d5f47;
+  --accent-foreground: #ffffff;
 }
 
 @theme inline {
+  --color-primary: var(--primary);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  --background: #013020;
+  --foreground: #ffffff;
+}
+
+.dark[data-theme="earth"] {
+  --background: #013020;
+  --foreground: #ffffff;
+}
+
+.dark[data-theme="clay"] {
+  --background: #013020;
+  --foreground: #ffffff;
+}
+
+.dark[data-theme="mehandi"] {
+  --background: #013020;
+  --foreground: #ffffff;
+}
+
+.dark[data-theme="navy"] {
+  --background: #013020;
+  --foreground: #ffffff;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+.font-serif {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+.font-display {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-weight: 400;
+}
+
+/* Premium scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a4d3a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2d5f47;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e2bc73;
+}
+
+/* Smooth transitions for luxury feel */
+* {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Premium button hover effects */
+.btn-premium {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn-premium::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-premium:hover::before {
+  left: 100%;
+}
+
+/* Input text color */
+input, textarea, select {
+  color: #ffffff;
 }
