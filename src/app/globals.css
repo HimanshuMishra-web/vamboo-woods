@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #013020;
+  --background: #061f1e;
   --foreground: #ffffff;
   --primary: #e2bc73;
   --primary-foreground: #013020;
@@ -12,7 +12,7 @@
 }
 
 [data-theme="earth"] {
-  --background: #013020;
+  --background: #061f1e;
   --foreground: #ffffff;
   --primary: #e2bc73;
   --primary-foreground: #013020;
@@ -23,7 +23,7 @@
 }
 
 [data-theme="clay"] {
-  --background: #013020;
+  --background: #061f1e;
   --foreground: #ffffff;
   --primary: #e2bc73;
   --primary-foreground: #013020;
@@ -34,7 +34,7 @@
 }
 
 [data-theme="mehandi"] {
-  --background: #013020;
+  --background: #061f1e;
   --foreground: #ffffff;
   --primary: #e2bc73;
   --primary-foreground: #013020;
@@ -45,7 +45,7 @@
 }
 
 [data-theme="navy"] {
-  --background: #013020;
+  --background: #061f1e;
   --foreground: #ffffff;
   --primary: #e2bc73;
   --primary-foreground: #013020;
@@ -65,27 +65,27 @@
 }
 
 .dark {
-  --background: #013020;
+  --background: #061f1e;
   --foreground: #ffffff;
 }
 
 .dark[data-theme="earth"] {
-  --background: #013020;
+  --background: #061f1e;
   --foreground: #ffffff;
 }
 
 .dark[data-theme="clay"] {
-  --background: #013020;
+  --background: #061f1e;
   --foreground: #ffffff;
 }
 
 .dark[data-theme="mehandi"] {
-  --background: #013020;
+  --background: #061f1e;
   --foreground: #ffffff;
 }
 
 .dark[data-theme="navy"] {
-  --background: #013020;
+  --background: #061f1e;
   --foreground: #ffffff;
 }
 
@@ -110,7 +110,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #1a4d3a;
+  background: #0a2d2b;
 }
 
 ::-webkit-scrollbar-thumb {
