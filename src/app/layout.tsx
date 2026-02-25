@@ -39,7 +39,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${playfair.variable} font-inter bg-background text-white antialiased`}>
+      <body className={`${inter.variable} ${playfair.variable} font-inter bg-background text-foreground antialiased`}>
         <SessionProvider>
           <ThemeProvider>
             <CartProvider>

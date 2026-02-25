@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Heart, Shield, Truck } from 'lucide-react';
-import ProductGrid from '@/components/ProductGrid';
+import HomeCategoryCarousels from '@/components/HomeCategoryCarousels';
 
 export default function Home() {
   return (
@@ -26,7 +26,7 @@ export default function Home() {
               <div className="flex flex-col sm:flex-row gap-6 justify-center lg:justify-start">
                 <Link
                   href="/products"
-                  className="bg-gradient-to-r from-primary to-primary-600 hover:from-primary-600 hover:to-primary-700 text-background px-10 py-4 rounded-lg font-medium transition-all duration-300 flex items-center justify-center shadow-lg hover:shadow-xl btn-premium"
+                  className="btn-gold px-10 py-4 rounded-lg font-medium transition-all duration-300 flex items-center justify-center btn-premium"
                 >
                   Explore Collection
                   <ArrowRight className="ml-2" size={20} />
@@ -140,23 +140,23 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured Products */}
+      {/* Category Carousels */}
       <section className="py-24 bg-background animate-in fade-in slide-in-from-bottom-4 duration-1000" style={{ animationDelay: '400ms', animationFillMode: 'both' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-20">
-            <span className="text-sm font-medium text-primary tracking-wider uppercase">Curated Collection</span>
+          <div className="text-center mb-14">
+            <span className="text-sm font-medium text-primary tracking-wider uppercase">Shop by Category</span>
             <h2 className="text-4xl md:text-5xl font-display font-light text-white mt-4 mb-6">
-              Featured Masterpieces
+              Explore Crafted Collections
             </h2>
             <p className="text-xl text-white/80 max-w-3xl mx-auto leading-relaxed">
-              Discover our carefully curated collection of exceptional handcrafted masterpieces, each telling a unique story of tradition, artistry, and timeless elegance.
+              Discover category-wise product carousels inspired by marketplace browsing, redesigned for Vamboo Woods with a rich, artisan-first look.
             </p>
           </div>
-          <ProductGrid limit={8} featured={true} />
+          <HomeCategoryCarousels />
           <div className="text-center mt-16">
             <Link
               href="/products"
-              className="bg-gradient-to-r from-primary to-primary-600 hover:from-primary-600 hover:to-primary-700 text-background px-12 py-4 rounded-lg font-medium transition-all duration-300 inline-flex items-center shadow-lg hover:shadow-xl btn-premium"
+              className="btn-gold px-12 py-4 rounded-lg font-medium transition-all duration-300 inline-flex items-center btn-premium"
             >
               View Complete Collection
               <ArrowRight className="ml-2" size={20} />

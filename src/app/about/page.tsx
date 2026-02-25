@@ -227,7 +227,7 @@ export default function AboutPage() {
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
             <Link
               href="/products"
-              className="bg-gradient-to-r from-primary to-primary-600 hover:from-primary-600 hover:to-primary-700 text-background px-12 py-4 rounded-lg font-medium transition-all duration-300 inline-flex items-center shadow-lg hover:shadow-xl btn-premium"
+              className="btn-gold px-12 py-4 rounded-lg font-medium transition-all duration-300 inline-flex items-center btn-premium"
             >
               Explore Our Collection
             </Link>

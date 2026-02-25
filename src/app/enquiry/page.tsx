@@ -1,12 +1,12 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import Image from 'next/image';
-import { Minus, Plus, Trash2, Send } from 'lucide-react';
+import { ChevronRight, Minus, Plus, Send, ShieldCheck, Trash2 } from 'lucide-react';
 
 const enquirySchema = z.object({
   customerName: z.string().min(2, 'Name must be at least 2 characters'),
@@ -25,11 +25,17 @@ interface CartItem {
   image: string;
 }
 
+const formatCurrency = (value: number) =>
+  new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    maximumFractionDigits: 0,
+  }).format(value);
+
 const EnquiryPage = () => {
   const router = useRouter();
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [totalAmount, setTotalAmount] = useState(0);
 
   const {
     register,
@@ -40,60 +46,52 @@ const EnquiryPage = () => {
   });
 
   useEffect(() => {
-    // Get cart data from URL parameters or localStorage
     const urlParams = new URLSearchParams(window.location.search);
     const cartParam = urlParams.get('cart');
-    
+
     if (cartParam) {
       try {
         const items = JSON.parse(decodeURIComponent(cartParam));
         setCartItems(items);
-        setTotalAmount(items.reduce((sum: number, item: CartItem) => sum + (item.price * item.quantity), 0));
+        return;
       } catch (error) {
         console.error('Error parsing cart data:', error);
       }
-    } else {
-      // Fallback to localStorage
-      const savedCart = localStorage.getItem('vamboo-woods-cart');
-      if (savedCart) {
-        try {
-          const items = JSON.parse(savedCart);
-          setCartItems(items);
-          setTotalAmount(items.reduce((sum: number, item: CartItem) => sum + (item.price * item.quantity), 0));
-        } catch (error) {
-          console.error('Error loading cart from localStorage:', error);
-        }
+    }
+
+    const savedCart = localStorage.getItem('vamboo-woods-cart');
+    if (savedCart) {
+      try {
+        const items = JSON.parse(savedCart);
+        setCartItems(items);
+      } catch (error) {
+        console.error('Error loading cart from localStorage:', error);
       }
     }
   }, []);
 
-  const updateQuantity = (productId: string, newQuantity: number) => {
-    if (newQuantity <= 0) {
-      setCartItems(items => items.filter(item => item.productId !== productId));
-    } else {
-      setCartItems(items =>
-        items.map(item =>
-          item.productId === productId ? { ...item, quantity: newQuantity } : item
-        )
-      );
-    }
-    
-    // Recalculate total
-    const updatedItems = newQuantity <= 0 
-      ? cartItems.filter(item => item.productId !== productId)
-      : cartItems.map(item => item.productId === productId ? { ...item, quantity: newQuantity } : item);
-    
-    setTotalAmount(updatedItems.reduce((sum, item) => sum + (item.price * item.quantity), 0));
+  const totalAmount = useMemo(
+    () => cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0),
+    [cartItems]
+  );
+
+  const updateQuantity = (productId: string, nextQuantity: number) => {
+    setCartItems((prev) =>
+      nextQuantity <= 0
+        ? prev.filter((item) => item.productId !== productId)
+        : prev.map((item) =>
+            item.productId === productId ? { ...item, quantity: nextQuantity } : item
+          )
+    );
   };
 
   const removeItem = (productId: string) => {
-    setCartItems(items => items.filter(item => item.productId !== productId));
-    setTotalAmount(cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0));
+    setCartItems((prev) => prev.filter((item) => item.productId !== productId));
   };
 
   const onSubmit = async (data: EnquiryFormData) => {
     setIsSubmitting(true);
-    
+
     try {
       const enquiryData = {
         ...data,
@@ -110,9 +108,7 @@ const EnquiryPage = () => {
       });
 
       if (response.ok) {
-        // Clear cart
         localStorage.removeItem('vamboo-woods-cart');
-        // Redirect to success page
         router.push('/enquiry/success');
       } else {
         throw new Error('Failed to submit enquiry');
@@ -127,15 +123,18 @@ const EnquiryPage = () => {
 
   if (cartItems.length === 0) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-slate-900 mb-4">No items in cart</h1>
-          <p className="text-slate-600 mb-6">Please add some products to your cart first.</p>
+      <div className="min-h-screen bg-gradient-to-b from-background via-background-700 to-background-800 flex items-center justify-center px-4">
+        <div className="max-w-lg w-full rounded-2xl border border-primary/25 bg-background-700/60 backdrop-blur-xl p-8 text-center shadow-earth-lg">
+          <h1 className="text-3xl font-display text-white mb-3">Your cart is empty</h1>
+          <p className="text-white/70 mb-8">
+            Add handcrafted pieces to your cart and continue with a purchase enquiry.
+          </p>
           <button
             onClick={() => router.push('/products')}
-            className="bg-gradient-to-r from-earth-900 to-earth-800 hover:from-earth-800 hover:to-earth-700 text-white px-6 py-3 rounded-lg font-medium transition-all duration-300 shadow-lg hover:shadow-xl btn-premium"
+            className="btn-gold px-7 py-3 rounded-lg font-semibold transition-all duration-300 inline-flex items-center gap-2"
           >
-            Browse Products
+            Browse Collection
+            <ChevronRight size={16} />
           </button>
         </div>
       </div>
@@ -143,162 +142,147 @@ const EnquiryPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-slate-900 mb-4">Purchase Enquiry</h1>
-          <p className="text-slate-700 text-lg">
-            Please provide your details and we&#39;ll contact you to complete your order.
+    <div className="min-h-screen bg-gradient-to-b from-background via-background-700 to-background-800">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
+        <div className="text-center mb-10 md:mb-12">
+          <p className="text-xs uppercase tracking-[0.25em] text-primary/80 mb-3">Secure Checkout Enquiry</p>
+          <h1 className="text-4xl md:text-5xl font-display text-white mb-4">Purchase Enquiry</h1>
+          <p className="text-white/75 text-lg max-w-2xl mx-auto">
+            Share your details and our team will connect with you to confirm availability, finalize pricing, and arrange payment.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Enquiry Form */}
-          <div className="bg-white rounded-lg shadow-md p-6">
-            <h2 className="text-xl font-semibold text-slate-900 mb-6">Your Details</h2>
-            
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+        <div className="grid grid-cols-1 xl:grid-cols-[1.15fr_0.85fr] gap-6 md:gap-8">
+          <section className="rounded-2xl border border-primary/20 bg-background-700/65 backdrop-blur-xl p-6 md:p-8 shadow-earth-lg">
+            <h2 className="text-2xl font-display text-white mb-6">Your Details</h2>
+
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">
-                  Full Name *
-                </label>
+                <label className="block text-sm font-medium text-white/85 mb-2">Full Name *</label>
                 <input
                   {...register('customerName')}
                   type="text"
-                  className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-400 focus:border-transparent"
                   placeholder="Enter your full name"
+                  className="w-full px-4 py-3 rounded-xl border border-primary/25 bg-background-800/75 text-white placeholder-white/35 focus:outline-none focus:ring-2 focus:ring-primary/60"
                 />
-                {errors.customerName && (
-                  <p className="text-red-600 text-sm mt-1">{errors.customerName.message}</p>
-                )}
+                {errors.customerName && <p className="text-red-300 text-sm mt-2">{errors.customerName.message}</p>}
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">
-                  Email Address *
-                </label>
+                <label className="block text-sm font-medium text-white/85 mb-2">Email Address *</label>
                 <input
                   {...register('customerEmail')}
                   type="email"
-                  className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-400 focus:border-transparent"
-                  placeholder="Enter your email address"
+                  placeholder="Enter your email"
+                  className="w-full px-4 py-3 rounded-xl border border-primary/25 bg-background-800/75 text-white placeholder-white/35 focus:outline-none focus:ring-2 focus:ring-primary/60"
                 />
-                {errors.customerEmail && (
-                  <p className="text-red-600 text-sm mt-1">{errors.customerEmail.message}</p>
-                )}
+                {errors.customerEmail && <p className="text-red-300 text-sm mt-2">{errors.customerEmail.message}</p>}
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">
-                  Phone Number (Optional)
-                </label>
+                <label className="block text-sm font-medium text-white/85 mb-2">Phone Number (Optional)</label>
                 <input
                   {...register('customerPhone')}
                   type="tel"
-                  className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-400 focus:border-transparent"
                   placeholder="Enter your phone number"
+                  className="w-full px-4 py-3 rounded-xl border border-primary/25 bg-background-800/75 text-white placeholder-white/35 focus:outline-none focus:ring-2 focus:ring-primary/60"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">
-                  Additional Message (Optional)
-                </label>
+                <label className="block text-sm font-medium text-white/85 mb-2">Additional Message (Optional)</label>
                 <textarea
                   {...register('message')}
-                  rows={4}
-                  className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-400 focus:border-transparent"
-                  placeholder="Any special requests or questions..."
+                  rows={5}
+                  placeholder="Any customization requests, delivery notes, or questions..."
+                  className="w-full px-4 py-3 rounded-xl border border-primary/25 bg-background-800/75 text-white placeholder-white/35 focus:outline-none focus:ring-2 focus:ring-primary/60"
                 />
-                {errors.message && (
-                  <p className="text-red-600 text-sm mt-1">{errors.message.message}</p>
-                )}
+                {errors.message && <p className="text-red-300 text-sm mt-2">{errors.message.message}</p>}
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-gradient-to-r from-earth-900 to-earth-800 hover:from-earth-800 hover:to-earth-700 disabled:bg-earth-400 text-white py-3 px-4 rounded-lg font-medium transition-all duration-300 flex items-center justify-center space-x-2 shadow-lg hover:shadow-xl btn-premium"
+                className="w-full mt-2 btn-gold py-3.5 px-4 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center gap-2"
               >
                 {isSubmitting ? (
-                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                  <div className="w-5 h-5 border-2 border-background border-t-transparent rounded-full animate-spin" />
                 ) : (
                   <>
-                    <span>Send Enquiry</span>
                     <Send size={18} />
+                    <span>Send Enquiry</span>
                   </>
                 )}
               </button>
             </form>
-          </div>
+          </section>
 
-          {/* Order Summary */}
-          <div className="bg-white rounded-lg shadow-md p-6">
-            <h2 className="text-xl font-semibold text-slate-900 mb-6">Order Summary</h2>
-            
-            <div className="space-y-4 mb-6">
+          <aside className="rounded-2xl border border-primary/20 bg-background-700/65 backdrop-blur-xl p-6 md:p-7 shadow-earth-lg h-fit xl:sticky xl:top-24">
+            <h2 className="text-2xl font-display text-white mb-6">Order Summary</h2>
+
+            <div className="space-y-4">
               {cartItems.map((item) => (
-                <div key={item.productId} className="flex items-center space-x-4 p-4 border border-slate-200 rounded-lg">
-                  <div className="relative w-16 h-16 flex-shrink-0">
-                    <Image
-                      src={item.image}
-                      alt={item.name}
-                      fill
-                      className="object-cover rounded-lg"
-                    />
+                <div
+                  key={item.productId}
+                  className="rounded-xl border border-primary/20 bg-background-800/70 p-3.5 flex gap-3"
+                >
+                  <div className="relative w-16 h-16 rounded-lg overflow-hidden border border-primary/25 shrink-0">
+                    <Image src={item.image} alt={item.name} fill className="object-cover" />
                   </div>
-                  
-                  <div className="flex-grow">
-                    <h3 className="font-medium text-slate-900">{item.name}</h3>
-                    <p className="text-slate-600">₹{item.price.toLocaleString()} each</p>
-                  </div>
-                  
-                  <div className="flex items-center space-x-2">
-                    <div className="flex items-center border border-slate-300 rounded-lg">
+
+                  <div className="flex-1 min-w-0">
+                    <p className="font-medium text-white line-clamp-2">{item.name}</p>
+                    <p className="text-sm text-primary/90 mt-0.5">{formatCurrency(item.price)} each</p>
+
+                    <div className="mt-3 flex items-center justify-between gap-2">
+                      <div className="inline-flex items-center rounded-lg border border-primary/25 bg-background-700/60">
+                        <button
+                          type="button"
+                          onClick={() => updateQuantity(item.productId, item.quantity - 1)}
+                          className="h-8 w-8 inline-flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 rounded-l-lg"
+                        >
+                          <Minus size={14} />
+                        </button>
+                        <span className="w-9 text-center text-sm font-medium text-white">{item.quantity}</span>
+                        <button
+                          type="button"
+                          onClick={() => updateQuantity(item.productId, item.quantity + 1)}
+                          className="h-8 w-8 inline-flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 rounded-r-lg"
+                        >
+                          <Plus size={14} />
+                        </button>
+                      </div>
+
                       <button
-                        onClick={() => updateQuantity(item.productId, item.quantity - 1)}
-                        className="p-1 hover:bg-slate-100 transition-colors duration-200"
+                        type="button"
+                        onClick={() => removeItem(item.productId)}
+                        className="h-8 w-8 inline-flex items-center justify-center rounded-lg text-red-300 hover:text-red-200 hover:bg-red-500/10"
                       >
-                        <Minus size={14} />
-                      </button>
-                      <span className="px-3 py-1 text-slate-900 font-medium">
-                        {item.quantity}
-                      </span>
-                      <button
-                        onClick={() => updateQuantity(item.productId, item.quantity + 1)}
-                        className="p-1 hover:bg-slate-100 transition-colors duration-200"
-                      >
-                        <Plus size={14} />
+                        <Trash2 size={15} />
                       </button>
                     </div>
-                    
-                    <button
-                      onClick={() => removeItem(item.productId)}
-                      className="p-1 text-red-600 hover:text-red-700 transition-colors duration-200"
-                    >
-                      <Trash2 size={16} />
-                    </button>
                   </div>
-                  
+
                   <div className="text-right">
-                    <p className="font-semibold text-slate-900">
-                      ₹{(item.price * item.quantity).toLocaleString()}
-                    </p>
+                    <p className="font-semibold text-white">{formatCurrency(item.price * item.quantity)}</p>
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="border-t border-slate-200 pt-4">
-              <div className="flex justify-between text-lg font-semibold text-slate-900">
+            <div className="mt-6 pt-5 border-t border-primary/20">
+              <div className="flex items-center justify-between text-xl font-semibold text-white mb-2">
                 <span>Total Amount</span>
-                <span>₹{totalAmount.toLocaleString()}</span>
+                <span className="text-primary">{formatCurrency(totalAmount)}</span>
               </div>
-              <p className="text-sm text-slate-600 mt-2">
-                We&#39;ll contact you within 24 hours to confirm your order and arrange payment.
-              </p>
+              <div className="rounded-lg border border-primary/20 bg-primary/10 p-3 mt-4">
+                <p className="text-sm text-white/85 flex items-start gap-2">
+                  <ShieldCheck size={16} className="text-primary mt-0.5 shrink-0" />
+                  We&apos;ll contact you within 24 hours to confirm your order and payment details.
+                </p>
+              </div>
             </div>
-          </div>
+          </aside>
         </div>
       </div>
     </div>

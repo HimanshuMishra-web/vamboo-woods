@@ -38,7 +38,7 @@ const CartPage = () => {
           </p>
           <Link
             href="/products"
-            className="bg-gradient-to-r from-primary to-primary-600 hover:from-primary-600 hover:to-primary-700 text-background px-10 py-4 rounded-lg font-medium transition-all duration-300 shadow-lg hover:shadow-xl btn-premium"
+            className="btn-gold px-10 py-4 rounded-lg font-medium transition-all duration-300 btn-premium"
           >
             Explore Collection
           </Link>
@@ -174,7 +174,7 @@ Header */}
                 className={`w-full py-4 px-6 rounded-lg font-medium transition-all duration-300 flex items-center justify-center space-x-2 ${
                   isSubmitting
                     ? 'bg-white/10 text-white/40 cursor-not-allowed'
-                    : 'bg-gradient-to-r from-primary to-primary-600 hover:from-primary-600 hover:to-primary-700 text-background shadow-lg hover:shadow-xl btn-premium'
+                    : 'btn-gold btn-premium'
                 }`}
               >
                 {isSubmitting ? (

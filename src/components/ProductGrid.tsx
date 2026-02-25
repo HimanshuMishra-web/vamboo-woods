@@ -240,7 +240,7 @@ const ProductGrid = ({
               disabled={!product.inStock}
               className={`w-full flex items-center justify-center space-x-2 py-3.5 px-6 rounded-xl font-semibold transition-all duration-300 transform ${
                 product.inStock
-                  ? 'bg-gradient-to-r from-primary to-primary-600 hover:from-primary-600 hover:to-primary-700 text-background shadow-lg hover:shadow-xl hover:scale-[1.02] btn-premium'
+                  ? 'btn-gold btn-premium hover:scale-[1.02]'
                   : 'bg-gray-100 text-gray-400 cursor-not-allowed'
               }`}
             >

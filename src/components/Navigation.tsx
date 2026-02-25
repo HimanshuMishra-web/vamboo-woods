@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { useSession, signOut } from 'next-auth/react';
-import { ShoppingCart, Menu, X, Search, User, LogOut, Settings, Palette } from 'lucide-react';
+import { ShoppingCart, Menu, X, Search, User, LogOut, Settings, Palette, Moon, Sun } from 'lucide-react';
 import { useCart } from '@/contexts/CartContext';
 import { useTheme, type Theme } from '@/contexts/ThemeContext';
 
@@ -23,11 +23,17 @@ const Navigation = () => {
     { name: 'Contact', href: '/contact' },
   ];
 
+  const themeOptions: Array<{ name: string; value: Theme; color: string }> = [
+    { name: 'Earth', value: 'earth', color: '#e2bc73' },
+    { name: 'Clay', value: 'clay', color: '#d89b73' },
+    { name: 'Mehndi', value: 'mehandi', color: '#c2a86a' },
+    { name: 'Navy', value: 'navy', color: '#d4b26d' },
+  ];
+
   return (
     <nav className="bg-background/95 backdrop-blur-md border-b border-primary/20 shadow-sm sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
-          {/* Logo */}
           <Link href="/" className="flex items-center space-x-3">
             <div className="w-10 h-10 bg-gradient-to-br from-primary to-primary-600 rounded-lg flex items-center justify-center shadow-lg">
               <span className="text-background font-bold text-xl font-display">V</span>
@@ -35,7 +41,6 @@ const Navigation = () => {
             <span className="text-white font-display text-2xl font-medium tracking-tight">Vamboo Woods</span>
           </Link>
 
-          {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-10">
             {navigationItems.map((item) => (
               <Link
@@ -49,9 +54,7 @@ const Navigation = () => {
             ))}
           </div>
 
-          {/* Desktop Actions */}
           <div className="hidden md:flex items-center space-x-6">
-            {/* Search Button */}
             <button
               onClick={() => setIsSearchOpen(!isSearchOpen)}
               className="text-white/80 hover:text-white transition-colors duration-300 p-2 hover:bg-white/10 rounded-full"
@@ -59,7 +62,6 @@ const Navigation = () => {
               <Search size={20} />
             </button>
 
-            {/* Theme Selector */}
             <div className="relative">
               <button
                 onClick={() => setIsThemeOpen(!isThemeOpen)}
@@ -69,42 +71,45 @@ const Navigation = () => {
                 <Palette size={20} />
               </button>
               {isThemeOpen && (
-                <div className="absolute right-0 mt-2 w-48 bg-background-700 rounded-lg shadow-lg border border-primary/20 py-2 z-50">
+                <div className="absolute right-0 mt-2 w-52 bg-background-700 rounded-lg shadow-lg border border-primary/20 py-2 z-50">
                   <div className="px-4 py-2 border-b border-primary/20">
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm font-medium text-white">Dark Mode</span>
+                    <div className="flex items-center justify-between gap-3">
+                      <div>
+                        <span className="text-sm font-medium text-white">Dark Mode</span>
+                        <p className="text-[11px] text-white/60">Switch light and dark appearance</p>
+                      </div>
                       <button
                         onClick={() => setIsDark(!isDark)}
-                        className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                          isDark ? 'bg-primary' : 'bg-white/20'
+                        className={`relative inline-flex h-7 w-14 items-center rounded-full border transition-all duration-200 ${
+                          isDark
+                            ? 'bg-primary/90 border-primary/70 shadow-[0_6px_16px_rgba(226,188,115,0.35)]'
+                            : 'bg-background-600 border-primary/30'
                         }`}
+                        aria-label="Toggle dark mode"
                       >
                         <span
-                          className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                            isDark ? 'translate-x-6' : 'translate-x-1'
+                          className={`inline-flex h-5 w-5 transform items-center justify-center rounded-full bg-white text-background transition-transform ${
+                            isDark ? 'translate-x-8' : 'translate-x-1'
                           }`}
-                        />
+                        >
+                          {isDark ? <Moon size={12} /> : <Sun size={12} />}
+                        </span>
                       </button>
                     </div>
                   </div>
                   <div className="py-1">
-                    {[
-                      { name: 'Earth', value: 'earth', color: 'bg-primary' },
-                      { name: 'Clay', value: 'clay', color: 'bg-primary' },
-                      { name: 'Mehndi', value: 'mehandi', color: 'bg-primary' },
-                      { name: 'Navy', value: 'navy', color: 'bg-primary' },
-                    ].map((themeOption) => (
+                    {themeOptions.map((themeOption) => (
                       <button
                         key={themeOption.value}
                         onClick={() => {
-                          setTheme(themeOption.value as Theme);
+                          setTheme(themeOption.value);
                           setIsThemeOpen(false);
                         }}
                         className={`w-full text-left px-4 py-2 text-sm hover:bg-white/10 flex items-center space-x-3 ${
                           theme === themeOption.value ? 'bg-white/20 text-white' : 'text-white/80'
                         }`}
                       >
-                        <div className={`w-4 h-4 rounded-full ${themeOption.color}`}></div>
+                        <div className="w-4 h-4 rounded-full" style={{ backgroundColor: themeOption.color }} />
                         <span>{themeOption.name}</span>
                         {theme === themeOption.value && <span className="ml-auto">✓</span>}
                       </button>
@@ -114,7 +119,6 @@ const Navigation = () => {
               )}
             </div>
 
-            {/* Cart */}
             <Link href="/cart" className="relative text-white/80 hover:text-white transition-colors duration-300 p-2 hover:bg-white/10 rounded-full">
               <ShoppingCart size={20} />
               {totalItems > 0 && (
@@ -124,7 +128,6 @@ const Navigation = () => {
               )}
             </Link>
 
-            {/* Authentication */}
             {status === 'loading' ? (
               <div className="w-8 h-8 border-4 border-white/20 border-t-primary rounded-full animate-spin"></div>
             ) : session ? (
@@ -160,7 +163,7 @@ const Navigation = () => {
                 </Link>
                 <Link
                   href="/signup"
-                  className="bg-primary hover:bg-primary-600 text-background px-4 py-2 rounded-lg font-medium text-sm transition-colors duration-300"
+                  className="btn-gold px-4 py-2 rounded-lg font-medium text-sm transition-colors duration-300"
                 >
                   Sign Up
                 </Link>
@@ -168,7 +171,6 @@ const Navigation = () => {
             )}
           </div>
 
-          {/* Mobile menu button */}
           <div className="md:hidden flex items-center space-x-3">
             <button
               onClick={() => setIsSearchOpen(!isSearchOpen)}
@@ -195,7 +197,6 @@ const Navigation = () => {
           </div>
         </div>
 
-        {/* Search Bar */}
         <div className={`overflow-hidden transition-all duration-300 ease-in-out ${isSearchOpen ? 'max-h-20 opacity-100' : 'max-h-0 opacity-0'}`}>
           <div className="py-6 border-t border-primary/20">
             <div className="relative">
@@ -209,8 +210,7 @@ const Navigation = () => {
           </div>
         </div>
 
-        {/* Mobile Navigation */}
-        <div className={`overflow-hidden transition-all duration-300 ease-in-out md:hidden ${isMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
+        <div className={`overflow-hidden transition-all duration-300 ease-in-out md:hidden ${isMenuOpen ? 'max-h-[34rem] opacity-100' : 'max-h-0 opacity-0'}`}>
           <div className="py-6 border-t border-primary/20">
             <div className="flex flex-col space-y-4">
               {navigationItems.map((item) => (
@@ -224,8 +224,48 @@ const Navigation = () => {
                 </Link>
               ))}
 
-              {/* Mobile Authentication */}
               <div className="border-t border-primary/20 pt-4 mt-4">
+                <div className="rounded-lg border border-primary/20 p-3 mb-4">
+                  <div className="flex items-center justify-between mb-3">
+                    <div>
+                      <span className="text-sm font-medium text-white">Dark Mode</span>
+                      <p className="text-[11px] text-white/60">Switch light and dark appearance</p>
+                    </div>
+                    <button
+                      onClick={() => setIsDark(!isDark)}
+                      className={`relative inline-flex h-7 w-14 items-center rounded-full border transition-all duration-200 ${
+                        isDark
+                          ? 'bg-primary/90 border-primary/70 shadow-[0_6px_16px_rgba(226,188,115,0.35)]'
+                          : 'bg-background-600 border-primary/30'
+                      }`}
+                      aria-label="Toggle dark mode"
+                    >
+                      <span
+                        className={`inline-flex h-5 w-5 transform items-center justify-center rounded-full bg-white text-background transition-transform ${
+                          isDark ? 'translate-x-8' : 'translate-x-1'
+                        }`}
+                      >
+                        {isDark ? <Moon size={12} /> : <Sun size={12} />}
+                      </span>
+                    </button>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    {themeOptions.map((themeOption) => (
+                      <button
+                        key={`mobile-${themeOption.value}`}
+                        onClick={() => setTheme(themeOption.value)}
+                        className={`px-3 py-2 rounded-md text-sm border ${
+                          theme === themeOption.value
+                            ? 'border-primary bg-primary/15 text-white'
+                            : 'border-primary/20 text-white/80'
+                        }`}
+                      >
+                        {themeOption.name}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
                 {status === 'loading' ? (
                   <div className="flex justify-center py-4">
                     <div className="w-6 h-6 border-4 border-white/20 border-t-primary rounded-full animate-spin"></div>
@@ -268,7 +308,7 @@ const Navigation = () => {
                     </Link>
                     <Link
                       href="/signup"
-                      className="bg-primary hover:bg-primary-600 text-background px-4 py-2 rounded-lg font-medium text-sm transition-colors duration-300 text-center"
+                      className="btn-gold px-4 py-2 rounded-lg font-medium text-sm transition-colors duration-300 text-center"
                       onClick={() => setIsMenuOpen(false)}
                     >
                       Sign Up

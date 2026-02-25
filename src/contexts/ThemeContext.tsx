@@ -29,18 +29,20 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   const [theme, setTheme] = useState<Theme>('earth');
   const [isDark, setIsDark] = useState(false);
 
+  const isValidTheme = (value: string | null): value is Theme =>
+    value === 'earth' || value === 'clay' || value === 'mehandi' || value === 'navy';
+
   useEffect(() => {
     // Load theme from localStorage
-    const savedTheme = localStorage.getItem('theme') as Theme;
+    const savedTheme = localStorage.getItem('theme');
     const savedDarkMode = localStorage.getItem('isDark') === 'true';
+    const nextTheme: Theme = isValidTheme(savedTheme) ? savedTheme : 'earth';
 
-    if (savedTheme) {
-      setTheme(savedTheme);
-    }
+    setTheme(nextTheme);
     setIsDark(savedDarkMode);
 
     // Apply theme to document
-    document.documentElement.setAttribute('data-theme', savedTheme || 'earth');
+    document.documentElement.setAttribute('data-theme', nextTheme);
     document.documentElement.classList.toggle('dark', savedDarkMode);
   }, []);
 

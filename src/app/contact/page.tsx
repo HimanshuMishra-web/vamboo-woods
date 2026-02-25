@@ -255,7 +255,7 @@ export default function ContactPage() {
                     className={`w-full flex items-center justify-center space-x-2 py-4 px-6 rounded-xl font-medium transition-all duration-300 ${
                       isSubmitting
                         ? 'bg-white/10 text-white/40 cursor-not-allowed'
-                        : 'bg-gradient-to-r from-primary to-primary-600 hover:from-primary-600 hover:to-primary-700 text-background shadow-lg hover:shadow-xl btn-premium'
+                        : 'btn-gold btn-premium'
                     }`}
                   >
                     <Send size={20} />
